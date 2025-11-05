@@ -1,10 +1,12 @@
 import React from 'react'
-import { Hero } from '../components/index'
+import { Feasture, Hero, Pricing } from '../components/index'
 
 function Home() {
   return (
     <div>
       <Hero />
+      <Feasture />
+      <Pricing />
     </div>
   )
 }
