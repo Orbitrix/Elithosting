@@ -4,6 +4,7 @@ import Domain from "./Domain"
 import Contact from "./Contact"
 import Auth from "./Auth"
 import About from "./About"
+import Support from "../components/Support"
 
 export {
     Home,
@@ -11,5 +12,6 @@ export {
     Domain,
     Contact,
     Auth,
-    About
+    About,
+    Support
 }

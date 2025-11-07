@@ -54,7 +54,7 @@ function Navbar() {
             {
               link.map(
                 (d, i) => {
-                  return <Link className={d.loca} to={d.path}>{d.name}</Link>
+                  return <Link className={`${d.loca} cursor-pointer`} to={d.path}>{d.name}</Link>
                 }
               )
             }
