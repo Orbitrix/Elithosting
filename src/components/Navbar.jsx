@@ -46,10 +46,14 @@ function Navbar() {
     <div className="w-full bg-white fixed z-50 shadow">
       <div className="flex items-center justify-between px-6 sm:px-12 md:px-24 py-8">
         <div className="flex items-center space-x-6">
-          <div className="flex items-center gap-2">
-            <FaServer className="text-primary text-2xl" />
-            <span className="text-2xl font-bold text-dark">OzenX Hosting</span>
-          </div>
+          <Link to={'/'}>
+            <div className="flex items-center gap-2">
+
+              <FaServer className="text-primary text-2xl" />
+              <span className="text-2xl font-bold text-dark">OzenX Hosting</span>
+
+            </div>
+          </Link>
           <div className='hidden md:flex items-center space-x-6 font-semibold text-dark ml-6'>
             {
               link.map(
@@ -76,16 +80,24 @@ function Navbar() {
 
       {
         showMenu && (
-          <div className='md:hidden flex flex-col items-center justify-center space-y-6 font-semibold text-white fixed w-64 h-screen bg-primary top-0 right-0'>
-            {
-              link.map(
-                (d, i) => {
-                  return <Link onClick={d.togle} to={d.path}>{d.name}</Link>
-                }
-              )
-            }
-          </div>
+          <>
+            <div className='md:hidden flex flex-col items-center justify-center space-y-6 text-xl font-semibold text-white fixed w-[70%] h-screen bg-primary top-0 right-0'>
+              {
+                link.map(
+                  (d, i) => {
+                    return <Link onClick={d.togle} to={d.path}>{d.name}</Link>
+                  }
+                )
+              }
+
+            </div>
+            <div className='flex space-x-6 items-center flex-row justify-center fixed top-[72%] right-5 text-xl'>
+              <Link className='px-6 py-2.5 text-white font-semibold rounded cursor-pointer' to={'/auth'}>Login</Link>
+              <Link className='px-6 py-2.5 bg-white text-dark/80 font-semibold rounded cursor-pointer' to={'/auth'}>Sign up</Link>
+            </div>
+          </>
         )
+
       }
     </div>
   );
